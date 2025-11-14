@@ -1,5 +1,6 @@
 "use client";
 
+import { Header } from "@/components/ui/header";
 import { HeroGeometric } from "@/components/ui/shape-landing-hero";
 import { BentoDemo } from "@/components/bento-demo";
 import { GlowingEffectDemo } from "@/components/glowing-effect-demo";
@@ -11,6 +12,9 @@ import { Footer } from "@/components/ui/footer";
 export default function Home() {
   return (
     <main className="flex flex-col w-full">
+      {/* Header */}
+      <Header />
+
       {/* Hero Section */}
       <HeroGeometric
         badge="Design Collective"
