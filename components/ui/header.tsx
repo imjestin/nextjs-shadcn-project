@@ -10,6 +10,7 @@ import {
   SheetTrigger,
   SheetClose,
 } from "@/components/ui/sheet";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const navigationLinks = [
@@ -23,7 +24,7 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full  bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/40 supports-[backdrop-filter]:backdrop-blur-xl">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex h-16 items-center justify-between">
           {/* Logo/Brand */}
@@ -39,8 +40,7 @@ export function Header() {
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-              >
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
                 {link.name}
               </Link>
             ))}
@@ -48,6 +48,7 @@ export function Header() {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
             <Button variant="ghost" size="sm" asChild>
               <Link href="#contact">Contact</Link>
             </Button>
@@ -64,12 +65,11 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <div className="flex flex-col space-y-4 mt-8">
+              <div className="flex flex-col space-y-4 mt-8 px-2">
                 <Link
                   href="/"
-                  className="text-xl font-bold text-foreground mb-4"
-                  onClick={() => setIsOpen(false)}
-                >
+                  className="text-xl font-bold text-foreground mb-4 px-4 py-2"
+                  onClick={() => setIsOpen(false)}>
                   Your Brand
                 </Link>
                 {navigationLinks.map((link) => (
@@ -77,15 +77,18 @@ export function Header() {
                     <Link
                       href={link.href}
                       className={cn(
-                        "text-base font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
+                        "text-base font-medium text-muted-foreground hover:text-foreground transition-colors px-4 py-3 rounded-md hover:bg-accent"
                       )}
-                      onClick={() => setIsOpen(false)}
-                    >
+                      onClick={() => setIsOpen(false)}>
                       {link.name}
                     </Link>
                   </SheetClose>
                 ))}
-                <div className="flex flex-col gap-3 pt-4 border-t border-border">
+                <div className="flex flex-col gap-3 pt-4 border-t border-border px-4">
+                  <div className="flex items-center justify-between py-2">
+                    <span className="text-sm text-muted-foreground">Theme</span>
+                    <ThemeToggle />
+                  </div>
                   <SheetClose asChild>
                     <Button variant="outline" asChild className="w-full">
                       <Link href="#contact" onClick={() => setIsOpen(false)}>
@@ -95,7 +98,9 @@ export function Header() {
                   </SheetClose>
                   <SheetClose asChild>
                     <Button asChild className="w-full">
-                      <Link href="#get-started" onClick={() => setIsOpen(false)}>
+                      <Link
+                        href="#get-started"
+                        onClick={() => setIsOpen(false)}>
                         Get Started
                       </Link>
                     </Button>
@@ -109,4 +114,3 @@ export function Header() {
     </header>
   );
 }
-
